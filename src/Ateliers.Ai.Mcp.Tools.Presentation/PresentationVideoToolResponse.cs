@@ -3,7 +3,24 @@
 /// <summary>
 /// PresentationVideoTool の実行結果
 /// </summary>
-public sealed record PresentationVideoToolResponse
+public sealed class PresentationVideoToolResponse : McpResponseBase
+{
+    /// <summary>
+    /// 処理結果
+    /// </summary>
+    public string? Result { get; init; }
+
+    /// <summary>
+    /// 生成された動画ファイルのパス（成功時のみ）
+    /// </summary>
+    public string? VideoPath { get; init; }
+
+}
+
+/// <summary>
+/// MCP ツールの共通レスポンス基底クラス
+/// </summary>
+public abstract class McpResponseBase
 {
     /// <summary>
     /// 処理の成功/失敗
@@ -14,11 +31,6 @@ public sealed record PresentationVideoToolResponse
     /// 相関ID（ログ追跡用）
     /// </summary>
     public required string CorrelationId { get; init; }
-
-    /// <summary>
-    /// 生成された動画ファイルのパス（成功時のみ）
-    /// </summary>
-    public string? VideoPath { get; init; }
 
     /// <summary>
     /// エラーの種類（失敗時のみ）

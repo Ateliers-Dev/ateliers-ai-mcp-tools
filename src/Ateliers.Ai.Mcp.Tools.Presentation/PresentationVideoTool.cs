@@ -1,4 +1,5 @@
-﻿using Ateliers.Ai.Mcp.Services;
+﻿using Ateliers.Ai.Mcp.Context;
+using Ateliers.Ai.Mcp.Services;
 using Ateliers.Ai.Mcp.Services.GenericModels;
 using ModelContextProtocol.Server;
 using System.ComponentModel;
@@ -91,14 +92,13 @@ public class PresentationVideoTool : McpToolBase
         [Description("各スライドに対応するナレーション文配列（必須）")]
         string[] narrationTexts)
     {
-        var correlationId = Guid.NewGuid().ToString();
         var startedAt = DateTime.UtcNow;
 
         try
         {
             BeginToolExecution();
 
-            McpLogger?.Info($"[{correlationId}] プレゼンテーション動画生成開始");
+            McpLogger?.Info($"[プレゼンテーション動画生成開始");
 
             var request = new PresentationVideoRequest
             {
@@ -111,12 +111,13 @@ public class PresentationVideoTool : McpToolBase
             var completedAt = DateTime.UtcNow;
             var duration = (completedAt - startedAt).TotalSeconds;
 
-            McpLogger?.Info($"[{correlationId}] プレゼンテーション動画生成完了: {result.VideoPath}");
+            McpLogger?.Info($"プレゼンテーション動画生成完了: {result.VideoPath}");
 
             var response = new PresentationVideoToolResponse
             {
                 Success = true,
-                CorrelationId = correlationId,
+                Result = "プレゼンテーション動画の生成に成功しました。",
+                CorrelationId = McpExecutionContext.Current?.CorrelationId ?? "unknown",
                 VideoPath = result.VideoPath,
                 StartedAt = startedAt,
                 CompletedAt = completedAt,
@@ -134,12 +135,13 @@ public class PresentationVideoTool : McpToolBase
             var completedAt = DateTime.UtcNow;
             var duration = (completedAt - startedAt).TotalSeconds;
 
-            McpLogger?.Error($"[{correlationId}] プレゼンテーション動画生成失敗: {ex.GetType().Name} - {ex.Message}", ex);
+            McpLogger?.Error($"プレゼンテーション動画生成失敗: {ex.GetType().Name} - {ex.Message}", ex);
 
             var response = new PresentationVideoToolResponse
             {
                 Success = false,
-                CorrelationId = correlationId,
+                Result = "プレゼンテーション動画の生成に失敗しました。",
+                CorrelationId = McpExecutionContext.Current?.CorrelationId ?? "unknown",
                 ErrorType = ex.GetType().Name,
                 ErrorMessage = ex.Message,
                 ErrorStackTrace = ex.StackTrace,
