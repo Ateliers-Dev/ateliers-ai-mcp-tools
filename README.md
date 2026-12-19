@@ -5,11 +5,18 @@
 
 C#による[Model Context Protocol (MCP)](https://modelcontextprotocol.io/)のMCPツール実装です。
 
+## パッケージフィード
+
+Ateliers の Ateliers.* パッケージは Cloudflare R2 の公開 NuGet フィードから取得します。NuGet.Config を利用する前に、Ateliers の公開フィードベース URI（末尾 / を含む）を環境変数 FEED_PUBLIC_BASE_URI に設定してください。Ateliers パッケージはR2から、それ以外の依存パッケージはNuGet.orgから復元されます。
+
 ## パッケージ
 
 ```bash
 # 基本ツールインターフェース
 dotnet add package Ateliers.Ai.Mcp.Tools
+
+# MCP log analyzer tool
+dotnet add package Ateliers.Ai.Mcp.Tools.McpLogAnalyzer
 
 # Notion MCP ツール
 dotnet add package Ateliers.Ai.Mcp.Tools.Notion
@@ -33,6 +40,7 @@ dotnet add package Ateliers.Ai.Mcp.Tools.Presentation
 ## 機能
 
 - **Tools** - MCPツール実装のための基本インターフェースとモデル
+- **MCP Log Analyzer** - MCPツールの実行ログを取得・解析するツール
 - **Notion** - Notion統合のためのMCPツール（タスク、アイデア、読書リスト）
 - **Git** - Git操作のためのMCPツール（pull、push、commit、tag）
 - **Repository** - リポジトリ管理のためのMCPツール（Git、GitHub、ローカルファイルシステム）
@@ -43,7 +51,7 @@ dotnet add package Ateliers.Ai.Mcp.Tools.Presentation
 ## 依存関係
 
 すべてのパッケージは以下に依存しています：
-- [Ateliers.Ai.Mcp.Core](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Core/) - コアライブラリ
+- [Ateliers.Ai.Mcp.Core](https://github.com/Ateliers-Dev/ateliers-ai-mcp-core) - コアライブラリ
 - [ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol/) - 公式MCP SDK
 
 ## Ateliers AI MCP エコシステム
@@ -67,4 +75,4 @@ MITライセンス - 詳細は[LICENSE](LICENSE)ファイルをご覧くださ�
 
 ---
 
-**[ateliers.dev](https://ateliers.dev)** | **[GitHub](https://github.com/yuu-git/ateliers-ai-mcp-tools)** | **[NuGet](https://www.nuget.org/profiles/ateliers)**
+**[ateliers.dev](https://ateliers.dev)** | **[GitHub](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools)** | **[Package feed instructions](#パッケージフィード)**

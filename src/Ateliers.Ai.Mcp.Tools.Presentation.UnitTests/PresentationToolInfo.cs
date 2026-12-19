@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.Presentation.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.Presentation.UnitTests;
 
 public class RepositoryToolsInfoTests
 {
@@ -66,7 +66,7 @@ public class RepositoryToolsInfoTests
     public void RepositoryUrl_ShouldMatchExpected()
     {
         // Arrange
-        var expectedUrl = new Uri("https://github.com/yuu-git/ateliers-ai-mcp-tools");
+        var expectedUrl = new Uri("https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools");
 
         // Act
         var repositoryUrl = new PresentationToolsInfo().RepositoryUrl;

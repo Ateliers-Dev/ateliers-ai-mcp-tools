@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.Notion.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.Notion.UnitTests;
 
 public class NotionToolsInfoTests
 {
@@ -66,7 +66,7 @@ public class NotionToolsInfoTests
     public void RepositoryUrl_ShouldMatchExpected()
     {
         // Arrange
-        var expectedUrl = new Uri("https://github.com/yuu-git/ateliers-ai-mcp-tools");
+        var expectedUrl = new Uri("https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools");
 
         // Act
         var repositoryUrl = new NotionToolsInfo().RepositoryUrl;

@@ -1,8 +1,9 @@
-﻿# Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev
+# Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev
+
+> パッケージの取得元はAteliers R2です。フィード設定は[リポジトリREADMEの案内](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/README.md#パッケージフィード)を参照してください。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com/)
-[![NuGet](https://img.shields.io/nuget/v/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev.svg)](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/)
 
 [ateliers.dev](https://ateliers.dev)専用のDocusaurus技術記事管理MCPツールを提供するC#ライブラリです。
 
@@ -112,9 +113,9 @@ Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev (このパッケージ)
 
 ### 基盤パッケージ
 
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus/)** - Docusaurus基盤（MVP段階）
-- **[Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/)** - MCPツール基盤
-- **[Ateliers.Ai.Mcp.Services](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Services/)** - サービス層
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus](../Ateliers.Ai.Mcp.Tools.Docusaurus/README.md)** - Docusaurus基盤（MVP段階）
+- **[Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md)** - MCPツール基盤
+- **[Ateliers.Ai.Mcp.Services](https://github.com/Ateliers-Dev/ateliers-ai-mcp-services)** - サービス層
 
 ### エコシステム
 
@@ -150,13 +151,13 @@ Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev (このパッケージ)
 
 ## 📄 ライセンス
 
-このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE](https://github.com/yuu-git/ateliers-ai-mcp-tools/blob/master/LICENSE)ファイルをご覧ください。
+このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/LICENSE)ファイルをご覧ください。
 
 ## 🔗 リンク
 
 - **Website**: [ateliers.dev](https://ateliers.dev)
-- **GitHub**: [yuu-git/ateliers-ai-mcp-tools](https://github.com/yuu-git/ateliers-ai-mcp-tools)
-- **NuGet**: [Ateliers Packages](https://www.nuget.org/profiles/ateliers)
+- **GitHub**: [Ateliers-Dev/ateliers-ai-mcp-tools](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools)
+- **Package feed**: [Ateliers R2 setup](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools#パッケージフィード)
 - **Documentation**: [ateliers.dev](https://ateliers.dev)
 
 ---

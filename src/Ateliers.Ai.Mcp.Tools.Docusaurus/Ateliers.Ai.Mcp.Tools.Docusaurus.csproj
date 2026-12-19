@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
@@ -7,15 +7,15 @@
     <LangVersion>latest</LangVersion>
 
     <!-- NuGet パッケージ情報 -->
-    <Version>0.2.1-alpha.1</Version>
+    <Version>0.2.1-alpha.2</Version>
     <PackageId>Ateliers.Ai.Mcp.Tools.Docusaurus</PackageId>
     <Authors>ateliers</Authors>
     <Company>ateliers.dev</Company>
     <Product>Ateliers AI MCP</Product>
     <Description>Docusaurusドキュメント管理のためのModel Context Protocol (MCP)ツール基盤を提供するC#ライブラリ</Description>
     <PackageTags>mcp;model-context-protocol;ai;tools;docusaurus;documentation;markdown;mdx;technical-writing</PackageTags>
-    <PackageProjectUrl>https://github.com/yuu-git/ateliers-ai-mcp-tools</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/yuu-git/ateliers-ai-mcp-tools</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -23,7 +23,7 @@
     <!-- Assembly情報 -->
     <AssemblyVersion>0.2.1.0</AssemblyVersion>
     <FileVersion>0.2.1.0</FileVersion>
-    <InformationalVersion>0.2.1-alpha.1</InformationalVersion>
+    <InformationalVersion>0.2.1-alpha.2</InformationalVersion>
 
     <!-- NuGet パッケージ設定 -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>

@@ -1,8 +1,9 @@
-﻿# Ateliers.Ai.Mcp.Tools.Git
+# Ateliers.Ai.Mcp.Tools.Git
+
+> パッケージの取得元はAteliers R2です。フィード設定は[リポジトリREADMEの案内](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/README.md#パッケージフィード)を参照してください。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com/)
-[![NuGet](https://img.shields.io/nuget/v/Ateliers.Ai.Mcp.Tools.Git.svg)](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Git/)
 
 Git操作のためのModel Context Protocol (MCP)ツールを提供するC#ライブラリです。
 
@@ -129,8 +130,8 @@ EXAMPLES:
 
 ### 依存関係
 
-- **[Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/)** - MCPツール基盤
-- **[Ateliers.Ai.Mcp.Services](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Services/)** - Git サービス層
+- **[Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md)** - MCPツール基盤
+- **[Ateliers.Ai.Mcp.Services](https://github.com/Ateliers-Dev/ateliers-ai-mcp-services)** - Git サービス層
 - **[ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol/)** - 公式MCP SDK
 
 ### 対応リポジトリ
@@ -146,7 +147,7 @@ EXAMPLES:
 
 ### 関連ツール
 
-- **[Ateliers.Ai.Mcp.Tools.Repository](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Repository/)** - リポジトリファイル管理ツール
+- **[Ateliers.Ai.Mcp.Tools.Repository](../Ateliers.Ai.Mcp.Tools.Repository/README.md)** - リポジトリファイル管理ツール
 
 ### エコシステム
 
@@ -178,13 +179,13 @@ EXAMPLES:
 
 ## 📄 ライセンス
 
-このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE](https://github.com/yuu-git/ateliers-ai-mcp-tools/blob/master/LICENSE)ファイルをご覧ください。
+このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/LICENSE)ファイルをご覧ください。
 
 ## 🔗 リンク
 
 - **Website**: [ateliers.dev](https://ateliers.dev)
-- **GitHub**: [yuu-git/ateliers-ai-mcp-tools](https://github.com/yuu-git/ateliers-ai-mcp-tools)
-- **NuGet**: [Ateliers Packages](https://www.nuget.org/profiles/ateliers)
+- **GitHub**: [Ateliers-Dev/ateliers-ai-mcp-tools](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools)
+- **Package feed**: [Ateliers R2 setup](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools#パッケージフィード)
 - **Documentation**: [ateliers.dev](https://ateliers.dev)
 
 ---
