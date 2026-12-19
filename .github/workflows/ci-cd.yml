@@ -1,167 +1,290 @@
-﻿name: CI/CD Pipeline
+name: CI/CD Pipeline
 
 on:
   push:
-    branches: [ master ]
+    branches: [ main ]
     tags: [ 'v*' ]
   pull_request:
-    branches: [ master ]
+    branches: [ main ]
 
 env:
   DOTNET_VERSION: '10.0.x'
   CONFIGURATION: 'Release'
   DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1'
   DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+  DOTNET_NOLOGO: '1'
+
+permissions:
+  contents: read
 
 jobs:
-  # ビルド & テスト
   build-and-test:
     runs-on: ubuntu-latest
-    
     permissions:
       contents: read
-      checks: write  # test-reporter 用
-      pull-requests: write  # PR へのコメント用
-    
+      checks: write
+      pull-requests: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # GitVersion などで使用する場合
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
-
-      - name: Cache NuGet packages
-        uses: actions/cache@v4
+      - uses: actions/cache@v4
         with:
           path: ~/.nuget/packages
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
-          restore-keys: |
-            ${{ runner.os }}-nuget-
-
+          restore-keys: ${{ runner.os }}-nuget-
       - name: Restore dependencies
-        run: dotnet restore
-
-      - name: Build
-        run: dotnet build --configuration ${{ env.CONFIGURATION }} --no-restore
-
-      - name: Test
-        run: dotnet test --configuration ${{ env.CONFIGURATION }} --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results.trx" --filter "Category!=Integration"
-
-      - name: Upload test results
+        env:
+          FEED_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+        run: |
+          [[ "$FEED_PUBLIC_BASE_URI" == https://*/ ]] || { echo "::error::NUGET_FEED_R2_PUBLIC_BASE_URI is missing or invalid"; exit 1; }
+          dotnet restore ateliers-ai-mcp-tools.slnx --configfile NuGet.Config
+      - run: dotnet build ateliers-ai-mcp-tools.slnx --configuration ${{ env.CONFIGURATION }} --no-restore
+      - run: dotnet test ateliers-ai-mcp-tools.slnx --configuration ${{ env.CONFIGURATION }} --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results.trx" --filter "Category!=Integration"
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: test-results
           path: |
             **/TestResults/**/*.trx
             **/TestResults/**/*.xml
-
-      - name: Publish test results
-        if: always()
-        uses: dorny/test-reporter@v1
-        with:
-          name: Test Results
-          path: '**/TestResults/**/test-results.trx'
-          reporter: dotnet-trx
-          fail-on-error: true
-
-      - name: Upload coverage to Codecov (optional)
-        if: success()
-        uses: codecov/codecov-action@v4
-        with:
-          files: '**/TestResults/**/coverage.cobertura.xml'
-          fail_ci_if_error: false
-
-  # NuGet パッケージ公開（Tagプッシュ時のみ）
-  publish-nuget:
+  pack-check:
     needs: build-and-test
-    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    
-    permissions:
-      contents: write  # GitHub Releases 用
-      packages: write  # GitHub Packages 用（オプション）
-
-    strategy:
-      matrix:
-        project:
-          - name: Ateliers.Ai.Mcp.Tools
-            path: src/Ateliers.Ai.Mcp.Tools/Ateliers.Ai.Mcp.Tools.csproj
-          - name: Ateliers.Ai.Mcp.Tools.Docusaurus
-            path: src/Ateliers.Ai.Mcp.Tools.Docusaurus/Ateliers.Ai.Mcp.Tools.Docusaurus.csproj
-          - name: Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev
-            path: src/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev.csproj
-          - name: Ateliers.Ai.Mcp.Tools.Git
-            path: src/Ateliers.Ai.Mcp.Tools.Git/Ateliers.Ai.Mcp.Tools.Git.csproj
-          - name: Ateliers.Ai.Mcp.Tools.Notion
-            path: src/Ateliers.Ai.Mcp.Tools.Notion/Ateliers.Ai.Mcp.Tools.Notion.csproj
-          - name: Ateliers.Ai.Mcp.Tools.Presentation
-            path: src/Ateliers.Ai.Mcp.Tools.Presentation/Ateliers.Ai.Mcp.Tools.Presentation.csproj
-          - name: Ateliers.Ai.Mcp.Tools.Repository
-            path: src/Ateliers.Ai.Mcp.Tools.Repository/Ateliers.Ai.Mcp.Tools.Repository.csproj
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
-
-      - name: Restore dependencies
-        run: dotnet restore ${{ matrix.project.path }}
-
-      - name: Build
-        run: dotnet build ${{ matrix.project.path }} --configuration ${{ env.CONFIGURATION }} --no-restore
-
-      - name: Pack
-        run: dotnet pack ${{ matrix.project.path }} --configuration ${{ env.CONFIGURATION }} --no-build --output ./packages
-
-      - name: Publish to NuGet.org
-        run: dotnet nuget push ./packages/*.nupkg --source https://api.nuget.org/v3/index.json --api-key ${{ secrets.NUGET_API_KEY }} --skip-duplicate
-
-      - name: Upload packages as artifacts
-        uses: actions/upload-artifact@v4
+      - name: Pack all packages
+        env:
+          FEED_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+        run: |
+          dotnet restore ateliers-ai-mcp-tools.slnx --configfile NuGet.Config
+          dotnet build ateliers-ai-mcp-tools.slnx --configuration ${{ env.CONFIGURATION }} --no-restore
+          dotnet pack src/Ateliers.Ai.Mcp.Tools/Ateliers.Ai.Mcp.Tools.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.Docusaurus/Ateliers.Ai.Mcp.Tools.Docusaurus.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.Git/Ateliers.Ai.Mcp.Tools.Git.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.McpLogAnalyzer/Ateliers.Ai.Mcp.Tools.McpLogAnalyzer.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.Notion/Ateliers.Ai.Mcp.Tools.Notion.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.Presentation/Ateliers.Ai.Mcp.Tools.Presentation.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+          dotnet pack src/Ateliers.Ai.Mcp.Tools.Repository/Ateliers.Ai.Mcp.Tools.Repository.csproj --configuration ${{ env.CONFIGURATION }} --no-build --no-restore --output ./packages
+      - uses: actions/upload-artifact@v4
         with:
-          name: packages-${{ matrix.project.name }}
+          name: release-packages
           path: ./packages/*.*nupkg
-
-  # GitHub Release 作成（すべてのパッケージ公開後）
-  create-release:
-    needs: publish-nuget
-    if: startsWith(github.ref, 'refs/tags/v')
+          if-no-files-found: error
+  check-release-tag:
+    needs: pack-check
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
-    
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate release tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "::error::Use v<package-version>, such as v0.2.2-alpha.2"; exit 1; }
+          git fetch origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+          test "$(git rev-list -n 1 "$TAG")" = "$GITHUB_SHA"
+          base_version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/Ateliers.Ai.Mcp.Tools/Ateliers.Ai.Mcp.Tools.csproj | head -n 1)
+          [[ "${TAG#v}" == "$base_version" ]] || { echo "::error::Tag version must match base package version $base_version"; exit 1; }
+          declare -A expected=(
+            ["Ateliers.Ai.Mcp.Tools"]="0.2.2-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.Docusaurus"]="0.2.1-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev"]="0.2.1-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.Git"]="0.2.1-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.McpLogAnalyzer"]="0.2.2-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.Notion"]="0.2.2-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.Presentation"]="0.2.2-alpha.2"
+            ["Ateliers.Ai.Mcp.Tools.Repository"]="0.2.1-alpha.2"
+          )
+          for id in "${!expected[@]}"; do
+            project=$(grep -rl "<PackageId>$id</PackageId>" src --include="*.csproj" | head -n 1)
+            version=$(sed -n "s:.*<Version>\\(.*\\)</Version>.*:\\1:p" "$project" | head -n 1)
+            [[ "$version" == "${expected[$id]}" ]] || { echo "::error::$id has an unexpected version: $version"; exit 1; }
+          done
+  publish-tools:
+    needs: check-release-tag
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-tools
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools/Ateliers.Ai.Mcp.Tools.csproj
+      version: 0.2.2-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-docusaurus:
+    needs: publish-tools
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-docusaurus
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.Docusaurus/Ateliers.Ai.Mcp.Tools.Docusaurus.csproj
+      version: 0.2.1-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-docusaurus-ateliersdev:
+    needs: publish-docusaurus
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-docusaurus-ateliersdev
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev.csproj
+      version: 0.2.1-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-git:
+    needs: publish-docusaurus-ateliersdev
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-git
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.Git/Ateliers.Ai.Mcp.Tools.Git.csproj
+      version: 0.2.1-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-log-analyzer:
+    needs: publish-git
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-log-analyzer
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.McpLogAnalyzer/Ateliers.Ai.Mcp.Tools.McpLogAnalyzer.csproj
+      version: 0.2.2-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-notion:
+    needs: publish-log-analyzer
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-notion
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.Notion/Ateliers.Ai.Mcp.Tools.Notion.csproj
+      version: 0.2.2-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-presentation:
+    needs: publish-notion
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-presentation
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.Presentation/Ateliers.Ai.Mcp.Tools.Presentation.csproj
+      version: 0.2.2-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  publish-repository:
+    needs: publish-presentation
+    permissions:
+      contents: read
+    concurrency:
+      group: nuget-feed-${{ github.repository }}-publish-repository
+      cancel-in-progress: false
+    uses: Ateliers-Dev/ateliers-nuget-feed-workflows/.github/workflows/sleet-feed.yml@v1
+    with:
+      operation: publish
+      config-path: .github/nuget-feed.config.json
+      source-repository: ${{ github.repository }}
+      source-ref: ${{ github.ref_name }}
+      project: src/Ateliers.Ai.Mcp.Tools.Repository/Ateliers.Ai.Mcp.Tools.Repository.csproj
+      version: 0.2.1-alpha.2
+    secrets:
+      R2_ACCOUNT_ID: ${{ secrets.NUGET_FEED_R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.NUGET_FEED_R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.NUGET_FEED_R2_SECRET_ACCESS_KEY }}
+      R2_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
+  release:
+    needs: publish-repository
+    runs-on: ubuntu-latest
     permissions:
       contents: write
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download all package artifacts
-        uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          path: ./all-packages
-          pattern: packages-*
-
-      - name: Flatten packages directory
-        run: |
-          mkdir -p ./packages
-          find ./all-packages -name '*.nupkg' -exec cp {} ./packages/ \;
-          find ./all-packages -name '*.snupkg' -exec cp {} ./packages/ \;
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v1
-        with:
-          files: ./packages/*.*nupkg
-          generate_release_notes: true
-          draft: false
-          prerelease: ${{ contains(github.ref_name, '-') }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: release-packages
+          path: packages
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" packages/*nupkg --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes --prerelease

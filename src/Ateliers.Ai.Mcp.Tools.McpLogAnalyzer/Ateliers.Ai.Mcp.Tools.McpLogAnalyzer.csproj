@@ -6,15 +6,15 @@
     <Nullable>enable</Nullable>
 
     <!-- NuGet パッケージ情報 -->
-    <Version>0.2.2-alpha.1</Version>
+    <Version>0.2.2-alpha.2</Version>
     <PackageId>Ateliers.Ai.Mcp.Tools.McpLogAnalyzer</PackageId>
     <Authors>ateliers</Authors>
     <Company>ateliers.dev</Company>
     <Product>Ateliers AI MCP</Product>
     <Description>MCPツールの実行ログを取得・解析するためのModel Context Protocol (MCP)ツールを提供するC#ライブラリ</Description>
     <PackageTags>mcp;model-context-protocol;ai;tools;log;analyzer;debug;troubleshooting</PackageTags>
-    <PackageProjectUrl>https://github.com/yuu-git/ateliers-ai-mcp-tools</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/yuu-git/ateliers-ai-mcp-tools</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
@@ -22,7 +22,7 @@
     <!-- Assembly情報 -->
     <AssemblyVersion>0.2.2.0</AssemblyVersion>
     <FileVersion>0.2.2.0</FileVersion>
-    <InformationalVersion>0.2.2-alpha.1</InformationalVersion>
+    <InformationalVersion>0.2.2-alpha.2</InformationalVersion>
 
     <!-- NuGet パッケージ設定 -->
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>

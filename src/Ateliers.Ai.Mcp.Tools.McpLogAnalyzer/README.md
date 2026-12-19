@@ -1,5 +1,7 @@
 ﻿# Ateliers.Ai.Mcp.Tools.McpLogAnalyzer
 
+> パッケージの取得元はAteliers R2です。フィード設定は[リポジトリREADMEの案内](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/README.md#パッケージフィード)を参照してください。
+
 MCPツールの実行ログを取得・解析するためのModel Context Protocol (MCP)ツールを提供するC#ライブラリです。
 
 ## 概要
@@ -50,4 +52,4 @@ MIT License
 
 ## リポジトリ
 
-https://github.com/yuu-git/ateliers-ai-mcp-tools
+https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools

@@ -1,8 +1,9 @@
-﻿# Ateliers.Ai.Mcp.Tools.Docusaurus
+# Ateliers.Ai.Mcp.Tools.Docusaurus
+
+> パッケージの取得元はAteliers R2です。フィード設定は[リポジトリREADMEの案内](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/README.md#パッケージフィード)を参照してください。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com/)
-[![NuGet](https://img.shields.io/nuget/v/Ateliers.Ai.Mcp.Tools.Docusaurus.svg)](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus/)
 
 [Docusaurus](https://docusaurus.io/)ドキュメント管理のためのModel Context Protocol (MCP)ツールを提供するC#ライブラリです。
 
@@ -135,13 +136,13 @@ Ateliers.Ai.Mcp.Tools.Docusaurus (基盤)
 
 ## 📄 ライセンス
 
-このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE](https://github.com/yuu-git/ateliers-ai-mcp-tools/blob/master/LICENSE)ファイルをご覧ください。
+このプロジェクトはMITライセンスの下でライセンスされています - 詳細は[LICENSE](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools/blob/main/LICENSE)ファイルをご覧ください。
 
 ## 🔗 リンク
 
 - **Website**: [ateliers.dev](https://ateliers.dev)
-- **GitHub**: [yuu-git/ateliers-ai-mcp-tools](https://github.com/yuu-git/ateliers-ai-mcp-tools)
-- **NuGet**: [Ateliers Packages](https://www.nuget.org/profiles/ateliers)
+- **GitHub**: [Ateliers-Dev/ateliers-ai-mcp-tools](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools)
+- **Package feed**: [Ateliers R2 setup](https://github.com/Ateliers-Dev/ateliers-ai-mcp-tools#パッケージフィード)
 - **Documentation**: [ateliers.dev](https://ateliers.dev)
 
 ---
