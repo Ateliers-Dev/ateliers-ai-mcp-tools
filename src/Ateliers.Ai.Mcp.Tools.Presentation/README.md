@@ -149,7 +149,7 @@ Markdown
 
 ### 依存関係
 
-- **[Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/)** - MCPツール基盤
+- **[Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md)** - MCPツール基盤
 - **[Ateliers.Ai.Mcp.Services](https://github.com/Ateliers-Dev/ateliers-ai-mcp-services)** - プレゼンテーション生成サービス（インターフェース定義）
 - **[ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol/)** - 公式MCP SDK
 

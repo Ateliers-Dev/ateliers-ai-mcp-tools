@@ -130,7 +130,7 @@ EXAMPLES:
 
 ### 依存関係
 
-- **[Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/)** - MCPツール基盤
+- **[Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md)** - MCPツール基盤
 - **[Ateliers.Ai.Mcp.Services](https://github.com/Ateliers-Dev/ateliers-ai-mcp-services)** - Git サービス層
 - **[ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol/)** - 公式MCP SDK
 
@@ -147,7 +147,7 @@ EXAMPLES:
 
 ### 関連ツール
 
-- **[Ateliers.Ai.Mcp.Tools.Repository](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Repository/)** - リポジトリファイル管理ツール
+- **[Ateliers.Ai.Mcp.Tools.Repository](../Ateliers.Ai.Mcp.Tools.Repository/README.md)** - リポジトリファイル管理ツール
 
 ### エコシステム
 

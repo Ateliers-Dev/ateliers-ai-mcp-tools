@@ -166,7 +166,7 @@ GitHub API（フォールバック）
 
 ### 依存関係
 
-- **[Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/)** - MCPツール基盤
+- **[Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md)** - MCPツール基盤
 - **[Ateliers.Ai.Mcp.Services](https://github.com/Ateliers-Dev/ateliers-ai-mcp-services)** - ファイル・GitHubサービス
 - **[ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol/)** - 公式MCP SDK
 
@@ -202,8 +202,8 @@ await gitTools.CommitAndPushRepository(
 
 ### 関連ツール
 
-- **[Ateliers.Ai.Mcp.Tools.Git](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Git/)** - Git操作ツール
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/)** - 記事専用ツール（Frontmatter除去）
+- **[Ateliers.Ai.Mcp.Tools.Git](../Ateliers.Ai.Mcp.Tools.Git/README.md)** - Git操作ツール
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](../Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/README.md)** - 記事専用ツール（Frontmatter除去）
 
 ### エコシステム
 

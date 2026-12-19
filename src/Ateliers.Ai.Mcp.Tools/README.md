@@ -96,12 +96,12 @@ public class MyTool : McpToolBase
 
 Ateliers AI MCPエコシステムの一部として、以下の専門ツールパッケージを提供しています：
 
-- **[Ateliers.Ai.Mcp.Tools.Notion](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Notion/)** - Notion統合ツール
-- **[Ateliers.Ai.Mcp.Tools.Git](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Git/)** - Git操作ツール
-- **[Ateliers.Ai.Mcp.Tools.Repository](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Repository/)** - リポジトリ管理ツール
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus/)** - Docusaurusドキュメント管理ツール
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/)** - ateliers.dev専用ツール
-- **[Ateliers.Ai.Mcp.Tools.Presentation](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Presentation/)** - プレゼンテーション統合ツール
+- **[Ateliers.Ai.Mcp.Tools.Notion](../Ateliers.Ai.Mcp.Tools.Notion/README.md)** - Notion統合ツール
+- **[Ateliers.Ai.Mcp.Tools.Git](../Ateliers.Ai.Mcp.Tools.Git/README.md)** - Git操作ツール
+- **[Ateliers.Ai.Mcp.Tools.Repository](../Ateliers.Ai.Mcp.Tools.Repository/README.md)** - リポジトリ管理ツール
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus](../Ateliers.Ai.Mcp.Tools.Docusaurus/README.md)** - Docusaurusドキュメント管理ツール
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](../Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/README.md)** - ateliers.dev専用ツール
+- **[Ateliers.Ai.Mcp.Tools.Presentation](../Ateliers.Ai.Mcp.Tools.Presentation/README.md)** - プレゼンテーション統合ツール
 
 ## 🌟 Ateliers AI MCP エコシステム
 

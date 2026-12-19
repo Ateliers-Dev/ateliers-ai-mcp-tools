@@ -113,8 +113,8 @@ Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev (このパッケージ)
 
 ### 基盤パッケージ
 
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus/)** - Docusaurus基盤（MVP段階）
-- **[Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/)** - MCPツール基盤
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus](../Ateliers.Ai.Mcp.Tools.Docusaurus/README.md)** - Docusaurus基盤（MVP段階）
+- **[Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md)** - MCPツール基盤
 - **[Ateliers.Ai.Mcp.Services](https://github.com/Ateliers-Dev/ateliers-ai-mcp-services)** - サービス層
 
 ### エコシステム

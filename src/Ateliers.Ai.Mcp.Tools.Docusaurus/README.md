@@ -23,7 +23,7 @@ dotnet add package Ateliers.Ai.Mcp.Tools.Docusaurus
 
 このパッケージは現在、インターフェース定義と基盤クラスのみを提供しています。実際の機能実装は、具体的なドキュメントサイト向けの派生パッケージで提供されます：
 
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/)** - ateliers.dev専用の実装
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](../Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/README.md)** - ateliers.dev専用の実装
 
 将来的には、以下の汎用機能を提供する予定です：
 
@@ -91,12 +91,12 @@ Ateliers.Ai.Mcp.Tools.Docusaurus (基盤)
 
 ### 依存関係
 
-- [Ateliers.Ai.Mcp.Tools](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools/) - MCPツール基盤
+- [Ateliers.Ai.Mcp.Tools](../Ateliers.Ai.Mcp.Tools/README.md) - MCPツール基盤
 - [ModelContextProtocol](https://www.nuget.org/packages/ModelContextProtocol/) - 公式MCP SDK
 
 ### 実装パッケージ
 
-- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](https://www.nuget.org/packages/Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/)** - ateliers.dev専用ツール
+- **[Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev](../Ateliers.Ai.Mcp.Tools.Docusaurus.AteliersDev/README.md)** - ateliers.dev専用ツール
 
 ### エコシステム
 
