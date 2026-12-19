@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.Notion.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.Notion.UnitTests;
 
 public class NotionToolsInfoTests
 {

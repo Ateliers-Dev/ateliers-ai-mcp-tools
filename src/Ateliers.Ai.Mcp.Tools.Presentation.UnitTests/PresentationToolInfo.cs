@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.Presentation.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.Presentation.UnitTests;
 
 public class RepositoryToolsInfoTests
 {

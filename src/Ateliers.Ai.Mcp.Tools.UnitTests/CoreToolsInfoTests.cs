@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.UnitTests;
 
 public class CoreToolsInfoTests
 {

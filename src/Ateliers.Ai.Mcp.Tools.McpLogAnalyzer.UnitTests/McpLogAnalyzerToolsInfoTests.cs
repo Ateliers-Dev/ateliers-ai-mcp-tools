@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.McpLogAnalyzer.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.McpLogAnalyzer.UnitTests;
 
 public class McpLogAnalyzerToolsInfoTests
 {

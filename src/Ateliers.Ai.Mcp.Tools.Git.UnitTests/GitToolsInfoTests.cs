@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.Git.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.Git.UnitTests;
 
 public class GitToolsInfoTests
 {

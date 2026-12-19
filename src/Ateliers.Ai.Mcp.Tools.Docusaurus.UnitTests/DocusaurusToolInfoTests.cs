@@ -1,4 +1,4 @@
-﻿namespace Ateliers.Ai.Mcp.Tools.Docusaurus.UnitTests;
+namespace Ateliers.Ai.Mcp.Tools.Docusaurus.UnitTests;
 
 public class DocusaurusToolInfoTests
 {
