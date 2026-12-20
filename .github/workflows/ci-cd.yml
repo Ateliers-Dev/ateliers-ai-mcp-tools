@@ -38,10 +38,7 @@ jobs:
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/*.csproj') }}
           restore-keys: ${{ runner.os }}-nuget-
       - name: Restore dependencies
-        env:
-          FEED_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
         run: |
-          [[ "$FEED_PUBLIC_BASE_URI" == https://*/ ]] || { echo "::error::NUGET_FEED_R2_PUBLIC_BASE_URI is missing or invalid"; exit 1; }
           dotnet restore ateliers-ai-mcp-tools.slnx --configfile NuGet.Config
       - run: dotnet build ateliers-ai-mcp-tools.slnx --configuration ${{ env.CONFIGURATION }} --no-restore
       - run: dotnet test ateliers-ai-mcp-tools.slnx --configuration ${{ env.CONFIGURATION }} --no-build --verbosity normal --collect:"XPlat Code Coverage" --logger "trx;LogFileName=test-results.trx" --filter "Category!=Integration"
@@ -63,8 +60,6 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Pack all packages
-        env:
-          FEED_PUBLIC_BASE_URI: ${{ secrets.NUGET_FEED_R2_PUBLIC_BASE_URI }}
         run: |
           dotnet restore ateliers-ai-mcp-tools.slnx --configfile NuGet.Config
           dotnet build ateliers-ai-mcp-tools.slnx --configuration ${{ env.CONFIGURATION }} --no-restore
