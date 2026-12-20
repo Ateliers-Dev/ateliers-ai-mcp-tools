@@ -7,7 +7,7 @@ C#による[Model Context Protocol (MCP)](https://modelcontextprotocol.io/)のMC
 
 ## パッケージフィード
 
-Ateliers の Ateliers.* パッケージは Cloudflare R2 の公開 NuGet フィードから取得します。NuGet.Config を利用する前に、Ateliers の公開フィードベース URI（末尾 / を含む）を環境変数 FEED_PUBLIC_BASE_URI に設定してください。Ateliers パッケージはR2から、それ以外の依存パッケージはNuGet.orgから復元されます。
+Ateliers.* パッケージは Cloudflare R2 の公開 NuGet フィードから取得します。公開 URL はリポジトリの NuGet.Config に設定済みのため、認証や環境変数の設定なしに復元できます。その他の依存パッケージはNuGet.orgから復元されます。
 
 ## パッケージ
 
